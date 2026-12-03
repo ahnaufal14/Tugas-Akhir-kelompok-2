@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\MerchantVerificationController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -47,5 +48,20 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'admin'])
+    ->group(function () {
+
+        Route::get('/merchants', [MerchantVerificationController::class, 'index'])
+            ->name('merchants.index');
+
+        Route::patch('/merchants/{id}/approve', [MerchantVerificationController::class, 'approve'])
+            ->name('merchants.approve');
+
+        Route::patch('/merchants/{id}/reject', [MerchantVerificationController::class, 'reject'])
+            ->name('merchants.reject');
+    });
+    
 require __DIR__.'/auth.php';
 
