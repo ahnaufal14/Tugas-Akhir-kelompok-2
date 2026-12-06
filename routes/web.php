@@ -2,10 +2,11 @@
 
 use App\Http\Controllers\MerchantController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\FoodSurplusController;
+use App\Http\Controllers\Admin\MerchantVerificationController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\MerchantVerificationController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,7 +14,7 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     /** @var User $user */
-$user = Auth::user();
+    $user = Auth::user();
 
     $merchants = $user->merchants()->latest()->get();
 
@@ -35,6 +36,9 @@ $user = Auth::user();
     ));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Food Surplus CRUD
+Route::resource('food-surpluses', FoodSurplusController::class);
+
 Route::middleware('auth')->group(function () {
     Route::resource('merchants', MerchantController::class);
 
@@ -52,7 +56,6 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'admin'])
     ->group(function () {
-
         Route::get('/merchants', [MerchantVerificationController::class, 'index'])
             ->name('merchants.index');
 
@@ -62,6 +65,5 @@ Route::prefix('admin')
         Route::patch('/merchants/{id}/reject', [MerchantVerificationController::class, 'reject'])
             ->name('merchants.reject');
     });
-    
-require __DIR__.'/auth.php';
 
+require __DIR__.'/auth.php';
