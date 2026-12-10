@@ -25,11 +25,11 @@
                 </div>
             </a>
 
-            <!-- Navigation -->
+            <!-- Desktop Navigation -->
             <div class="hidden items-center gap-8 sm:flex">
                 @if (Auth::user()->role === 'admin')
                     <a href="{{ route('admin.merchants.index') }}"
-                       class="border-b-2 border-emerald-600 py-7 text-sm font-semibold text-emerald-700">
+                       class="py-7 text-sm font-semibold text-gray-600 transition hover:text-emerald-700">
                         Dashboard Admin
                     </a>
                 @else
@@ -38,6 +38,11 @@
                         Dashboard
                     </a>
                 @endif
+
+                <a href="{{ route('food-surpluses.index') }}"
+                   class="py-7 text-sm font-semibold text-gray-600 transition hover:text-emerald-700">
+                    Food Surplus
+                </a>
             </div>
 
             <!-- User Menu -->
@@ -102,18 +107,25 @@
     </div>
 
     <!-- Mobile Navigation -->
-    <div x-show="open" x-transition class="border-t border-gray-100 bg-white px-4 py-4 sm:hidden">
+    <div x-show="open" x-transition
+         class="border-t border-gray-100 bg-white px-4 py-4 sm:hidden">
+
         @if (Auth::user()->role === 'admin')
             <a href="{{ route('admin.merchants.index') }}"
-               class="block rounded-lg bg-emerald-50 px-4 py-3 font-semibold text-emerald-700">
+               class="block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
                 Dashboard Admin
             </a>
         @else
             <a href="{{ route('dashboard') }}"
-               class="block rounded-lg px-4 py-3 font-semibold text-gray-700">
+               class="block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
                 Dashboard
             </a>
         @endif
+
+        <a href="{{ route('food-surpluses.index') }}"
+           class="mt-1 block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
+            Food Surplus
+        </a>
 
         <div class="mt-4 border-t border-gray-100 pt-4">
             <p class="px-4 font-semibold text-gray-800">{{ Auth::user()->name }}</p>
@@ -134,4 +146,5 @@
         </div>
     </div>
 </nav>
+
 
