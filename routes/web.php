@@ -1,18 +1,23 @@
 <?php
 
+use App\Http\Controllers\Admin\MerchantVerificationController;
+use App\Http\Controllers\FoodSurplusController;
 use App\Http\Controllers\MerchantController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\FoodSurplusController;
 use App\Http\Controllers\ClaimController;
-use App\Http\Controllers\Admin\MerchantVerificationController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+// Halaman utama
 Route::get('/', function () {
     return view('welcome');
 });
 
+// Fitur Food Surplus
+Route::resource('food-surpluses', FoodSurplusController::class);
+
+// Dashboard pengguna
 Route::get('/dashboard', function () {
     /** @var User $user */
     $user = Auth::user();
@@ -37,9 +42,7 @@ Route::get('/dashboard', function () {
     ));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Food Surplus CRUD
-Route::resource('food-surpluses', FoodSurplusController::class);
-
+// Merchant, Claims, dan Profile
 Route::middleware('auth')->group(function () {
     Route::resource('merchants', MerchantController::class);
 
@@ -62,18 +65,20 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
+// Admin
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'admin'])
     ->group(function () {
-Route::get('/claims', [ClaimController::class, 'adminIndex'])
-    ->name('claims.index');
+        Route::get('/claims', [ClaimController::class, 'adminIndex'])
+            ->name('claims.index');
 
-Route::patch('/claims/{id}/approve', [ClaimController::class, 'approve'])
-    ->name('claims.approve');
+        Route::patch('/claims/{id}/approve', [ClaimController::class, 'approve'])
+            ->name('claims.approve');
 
-Route::patch('/claims/{id}/reject', [ClaimController::class, 'reject'])
-    ->name('claims.reject');
+        Route::patch('/claims/{id}/reject', [ClaimController::class, 'reject'])
+            ->name('claims.reject');
+
         Route::get('/merchants', [MerchantVerificationController::class, 'index'])
             ->name('merchants.index');
 
@@ -84,4 +89,8 @@ Route::patch('/claims/{id}/reject', [ClaimController::class, 'reject'])
             ->name('merchants.reject');
     });
 
+// Autentikasi Laravel Breeze
 require __DIR__.'/auth.php';
+
+// Fitur Distribution
+require __DIR__.'/distributions.php';
