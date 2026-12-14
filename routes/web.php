@@ -42,7 +42,7 @@ Route::get('/dashboard', function () {
     ));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Fitur Merchant dan Profile
+// Merchant, Claims, dan Profile
 Route::middleware('auth')->group(function () {
     Route::resource('merchants', MerchantController::class);
 
@@ -65,19 +65,20 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
-// Admin: verifikasi Merchant
+// Admin
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'admin'])
     ->group(function () {
-Route::get('/claims', [ClaimController::class, 'adminIndex'])
-    ->name('claims.index');
+        Route::get('/claims', [ClaimController::class, 'adminIndex'])
+            ->name('claims.index');
 
-Route::patch('/claims/{id}/approve', [ClaimController::class, 'approve'])
-    ->name('claims.approve');
+        Route::patch('/claims/{id}/approve', [ClaimController::class, 'approve'])
+            ->name('claims.approve');
 
-Route::patch('/claims/{id}/reject', [ClaimController::class, 'reject'])
-    ->name('claims.reject');
+        Route::patch('/claims/{id}/reject', [ClaimController::class, 'reject'])
+            ->name('claims.reject');
+
         Route::get('/merchants', [MerchantVerificationController::class, 'index'])
             ->name('merchants.index');
 
@@ -91,5 +92,5 @@ Route::patch('/claims/{id}/reject', [ClaimController::class, 'reject'])
 // Autentikasi Laravel Breeze
 require __DIR__.'/auth.php';
 
-// Fitur Distributions (bukti penyaluran)
+// Fitur Distribution
 require __DIR__.'/distributions.php';
