@@ -32,6 +32,10 @@
                        class="py-7 text-sm font-semibold text-gray-600 transition hover:text-emerald-700">
                         Dashboard Admin
                     </a>
+                    <a href="{{ route('admin.claims.index') }}"
+                       class="py-7 text-sm font-semibold text-gray-600 transition hover:text-emerald-700">
+                        Klaim
+                    </a>
                 @else
                     <a href="{{ route('dashboard') }}"
                        class="py-7 text-sm font-semibold text-gray-600 transition hover:text-emerald-700">
@@ -43,6 +47,12 @@
                    class="py-7 text-sm font-semibold text-gray-600 transition hover:text-emerald-700">
                     Food Surplus
                 </a>
+                @if (Auth::user()->role !== 'admin')
+                    <a href="{{ route('distributions.index') }}"
+                       class="py-7 text-sm font-semibold text-gray-600 transition hover:text-emerald-700">
+                        Penyaluran
+                    </a>
+                @endif
             </div>
 
             <!-- User Menu -->
@@ -115,6 +125,10 @@
                class="block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
                 Dashboard Admin
             </a>
+            <a href="{{ route('admin.claims.index') }}"
+               class="mt-1 block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
+                Klaim
+            </a>
         @else
             <a href="{{ route('dashboard') }}"
                class="block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
@@ -126,6 +140,12 @@
            class="mt-1 block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
             Food Surplus
         </a>
+        @if (Auth::user()->role !== 'admin')
+            <a href="{{ route('distributions.index') }}"
+               class="mt-1 block rounded-lg px-4 py-3 font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-700">
+                Penyaluran
+            </a>
+        @endif
 
         <div class="mt-4 border-t border-gray-100 pt-4">
             <p class="px-4 font-semibold text-gray-800">{{ Auth::user()->name }}</p>

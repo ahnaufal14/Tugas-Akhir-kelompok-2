@@ -35,4 +35,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Merchant::class);
     }
+
+    public function claims(): HasMany
+    {
+        return $this->hasMany(Claim::class, 'penerima_id');
+    }
 }

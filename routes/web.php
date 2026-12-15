@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\MerchantVerificationController;
+use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\FoodSurplusController;
 use App\Http\Controllers\MerchantController;
 use App\Http\Controllers\ProfileController;
@@ -45,6 +46,10 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     Route::resource('merchants', MerchantController::class);
 
+    Route::get('/claims', [ClaimController::class, 'index'])->name('claims.index');
+    Route::get('/claims/create', [ClaimController::class, 'create'])->name('claims.create');
+    Route::post('/claims', [ClaimController::class, 'store'])->name('claims.store');
+
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -69,7 +74,13 @@ Route::prefix('admin')
 
         Route::patch('/merchants/{id}/reject', [MerchantVerificationController::class, 'reject'])
             ->name('merchants.reject');
+
+        Route::get('/claims', [ClaimController::class, 'adminIndex'])->name('claims.index');
+        Route::patch('/claims/{id}/approve', [ClaimController::class, 'approve'])->name('claims.approve');
+        Route::patch('/claims/{id}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
     });
+
+require __DIR__.'/distributions.php';
 
 // Autentikasi Laravel Breeze
 require __DIR__.'/auth.php';
